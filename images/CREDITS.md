@@ -10,10 +10,11 @@
 | chairs-* | Nathon Oski | https://unsplash.com/photos/black-leather-barber-chair-near-brown-brick-wall-EW_rqoSdDes |
 
 `paper.webp` — текстура бумаги, сгенерирована локально для этого проекта (не из внешних источников).
-`wood.webp` — столешница «Wood Table Worn», Poly Haven, лицензия CC0: https://polyhaven.com/a/wood_table_worn (уменьшена, чуть затемнена, WebP).
+`wood.avif` — столешница «Wood Table Worn», Poly Haven, лицензия CC0: https://polyhaven.com/a/wood_table_worn (уменьшена, чуть затемнена, AVIF).
 
 Предметы на столе (Unsplash, фон удалён локально):
 - `shears.webp` — Matt Artz, https://unsplash.com/photos/gray-steel-scissors-SmocKx2oDZc
 - `razor.webp` — Wilhelm Gunkel, https://unsplash.com/photos/a-knife-with-a-black-handle-on-a-white-background-AsE72Q1b_5I
 - `coffee.webp` — Tim Schmidbauer, https://unsplash.com/photos/latte-with-leaf-latte-art-gFpPhn4PFHQ
 - `glasses.webp` — Claudio Schwarz, https://unsplash.com/photos/black-framed-eyeglasses-e8TtkC5xyv4
+`stain.webp` — след от кофе, нарисован локально.

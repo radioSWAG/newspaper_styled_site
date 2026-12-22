@@ -13,6 +13,14 @@
 <meta property="og:description" content="Стрижки и борода на улице Достык. Запись по телефону или в WhatsApp.">
 <meta name="theme-color" content="#C6BEAA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C6BEAA'/%3E%3Ctext x='16' y='26' font-family='Georgia,serif' font-weight='900' font-size='28' text-anchor='middle' fill='%231A1814'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/pt-serif-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unifrakturcook-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-cyrillic-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pt-serif-cyrillic-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pt-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-cyrillic-700-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pt-serif-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Masthead";font-weight:700;font-display:swap;src:url("fonts/unifrakturcook-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Playfair";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/playfair-display-cyrillic-900-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -45,6 +53,7 @@ h2{font-size:min(clamp(1.75rem,1.3rem + 2vw,2.75rem),11vw);line-height:1.05;marg
 a{color:inherit;text-underline-offset:.2em}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wrap{max-width:75rem;margin-inline:auto;padding-left:var(--pad-l);padding-right:var(--pad-r)}
+a[href^="tel:"]{white-space:nowrap}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999rem}
 .skip:focus{left:8px;top:8px;z-index:3;padding:12px 16px;background:var(--paper);border:2px solid}
@@ -240,7 +249,7 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 #h-price,#h-masters,#h-letters{text-transform:uppercase;font-size:min(clamp(2rem,1.5rem + 2vw,3rem),8.5vw)}
 
 @media (min-width:48em){
-  html{background:#44250F url("images/wood.webp") 0 0/900px}
+  html{background:#44250F url("images/wood.avif") 0 0/900px}
   body{max-width:80rem;min-height:100vh;margin:24px auto;
     box-shadow:0 0 0 1px #8F897A,3px 4px 0 -1px #C9C3B3,3px 4px 0 0 #847E70,6px 8px 0 -2px #BDB7A7,6px 8px 0 -1px #6F695D,2px 3px 4px rgb(0 0 0/.55),10px 16px 22px rgb(0 0 0/.5);
     background:linear-gradient(90deg,rgb(122 98 52/.13),transparent 48px,transparent calc(100% - 48px),rgb(122 98 52/.13)),var(--paper) url("images/paper.webp") 0 0/320px}
@@ -270,16 +279,18 @@ h1{padding-bottom:.14em}
   .nav a{min-height:58px;font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em}
 }
 @media (min-width:86em){
-  body{position:relative}
+  html{overflow-x:clip}
+  body{position:relative;margin-bottom:230px}
   .desk{display:block}
   .desk img{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(5px 9px 7px rgb(0 0 0/.5))}
-  .desk .coffee{--w:170px;top:90px}
-  .desk .shears{--w:250px;top:520px}
-  .desk .glasses{--w:230px;top:34%}
-  .desk .razor{--w:140px;top:74%}
-  /* заходят на поле листа не дальше 48px и не выезжают за край окна */
-  .desk .l{right:calc(100% - 48px);width:min(var(--w),calc((100vw - 100%)/2 + 34px))}
-  .desk .r{left:calc(100% - 48px);width:min(var(--w),calc((100vw - 100%)/2 + 34px))}
+  /* на поле листа заходят не дальше 64px; крупные частью свисают за край окна */
+  .desk .l{right:calc(100% - 64px);width:min(var(--w),calc((100vw - 100%)/2 + var(--hang)))}
+  .desk .r{left:calc(100% - 64px);width:min(var(--w),calc((100vw - 100%)/2 + var(--hang)))}
+  .desk .coffee{--w:180px;--hang:50px;top:90px}
+  .desk .shears{--w:310px;--hang:120px;top:500px}
+  .desk .glasses{--w:190px;--hang:96px;top:33%}
+  .desk .razor{left:22%;top:100%;width:600px;margin-top:-4px}
+  .desk .stain{left:calc(100% - 68px);top:218px;width:150px;filter:none;mix-blend-mode:multiply;opacity:.85}
 }
 </style>
 </head>
@@ -310,7 +321,7 @@ h1{padding-bottom:.14em}
 </div>
 <div class="lead">
 <figure class="clipper">
-<div class="ph"><img src="images/clipper-480.webp" srcset="images/clipper-480.webp 480w, images/clipper-960.webp 960w" sizes="(min-width:64em) 36vw, (min-width:48em) 62vw, 94vw" width="480" height="600" alt="Мастер подравнивает машинкой волосы у клиента за ухом" fetchpriority="high"></div>
+<div class="ph"><img src="images/clipper-480.webp" srcset="images/clipper-480.webp 480w, images/clipper-720.webp 720w, images/clipper-960.webp 960w" sizes="(min-width:64em) 36vw, (min-width:48em) 62vw, 94vw" width="480" height="600" alt="Мастер подравнивает машинкой волосы у клиента за ухом" fetchpriority="high"></div>
 <figcaption>Окантовка: мелочь, которую замечают все, кроме вас. Фото иллюстративное.</figcaption>
 </figure>
 <div class="story">
@@ -403,7 +414,7 @@ h1{padding-bottom:.14em}
 
 <section class="section contacts" id="contacts" aria-labelledby="h-contacts">
 <figure class="chairs">
-<div class="ph"><img src="images/chairs-640.webp" srcset="images/chairs-640.webp 640w, images/chairs-1280.webp 1280w" sizes="(min-width:48em) 46vw, 94vw" width="640" height="427" alt="Три парикмахерских кресла перед зеркалами у кирпичной стены" loading="lazy" decoding="async"></div>
+<div class="ph"><img src="images/chairs-640.webp" srcset="images/chairs-640.webp 640w, images/chairs-960.webp 960w, images/chairs-1280.webp 1280w" sizes="(min-width:48em) 46vw, 94vw" width="640" height="427" alt="Три парикмахерских кресла перед зеркалами у кирпичной стены" loading="lazy" decoding="async"></div>
 <figcaption>Не&nbsp;наш зал. Фото иллюстративное.</figcaption>
 </figure>
 <div class="coupon">
@@ -428,10 +439,11 @@ h1{padding-bottom:.14em}
 <p><a href="#top">Наверх</a></p>
 </footer>
 <div class="desk" aria-hidden="true">
+<img class="stain" src="images/stain.webp" width="300" height="300" alt="" loading="lazy">
 <img class="r coffee" src="images/coffee.webp" width="359" height="360" alt="" loading="lazy">
-<img class="l shears" src="images/shears.webp" width="483" height="520" alt="" loading="lazy">
-<img class="r glasses" src="images/glasses.webp" width="460" height="409" alt="" loading="lazy">
-<img class="r razor" src="images/razor.webp" width="267" height="520" alt="" loading="lazy">
+<img class="l shears" src="images/shears.webp" width="433" height="760" alt="" loading="lazy">
+<img class="r glasses" src="images/glasses.webp" width="256" height="660" alt="" loading="lazy">
+<img class="razor" src="images/razor.webp" width="1040" height="289" alt="" loading="lazy">
 </div>
 
 <div class="book float">
