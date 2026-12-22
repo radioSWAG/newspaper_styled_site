@@ -8,3 +8,5 @@
 | scissors-* | Gulom Nazarov | https://unsplash.com/photos/a-person-holding-a-phone-VGnNV018i5g |
 | beard-* | Nathon Oski | https://unsplash.com/photos/grayscale-photography-of-person-holding-scissor-clipping-mans-beard-fE42nRlBcG8 |
 | chairs-* | Nathon Oski | https://unsplash.com/photos/black-leather-barber-chair-near-brown-brick-wall-EW_rqoSdDes |
+
+`paper.webp` — текстура бумаги, сгенерирована локально для этого проекта (не из внешних источников).
