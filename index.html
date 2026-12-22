@@ -319,6 +319,93 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
   .letters{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
   .letters summary{min-height:72px;font-size:1.5rem}
 }
+/* кто что делает: Арман — s1 s3 s4, Тимур — s1 s2 s4 s6, Дмитрий — s5 s6.
+   Несовместимое с выбором остаётся пустой заштрихованной клеткой, чтобы сетка не прыгала */
+body:has(#m1:checked) .opt:has(>#s2) input,
+body:has(#m1:checked) .opt:has(>#s5) input,
+body:has(#m1:checked) .opt:has(>#s6) input,
+body:has(#m2:checked) .opt:has(>#s3) input,
+body:has(#m2:checked) .opt:has(>#s5) input,
+body:has(#m3:checked) .opt:has(>#s1) input,
+body:has(#m3:checked) .opt:has(>#s2) input,
+body:has(#m3:checked) .opt:has(>#s3) input,
+body:has(#m3:checked) .opt:has(>#s4) input,
+body:has(#s1:checked) .opt:has(>#m3) input,
+body:has(#s2:checked) .opt:has(>#m1) input,
+body:has(#s2:checked) .opt:has(>#m3) input,
+body:has(#s3:checked) .opt:has(>#m2) input,
+body:has(#s3:checked) .opt:has(>#m3) input,
+body:has(#s4:checked) .opt:has(>#m3) input,
+body:has(#s5:checked) .opt:has(>#m1) input,
+body:has(#s5:checked) .opt:has(>#m2) input,
+body:has(#s6:checked) .opt:has(>#m1) input{visibility:hidden}
+body:has(#m1:checked) .opt:has(>#s2) label,
+body:has(#m1:checked) .opt:has(>#s5) label,
+body:has(#m1:checked) .opt:has(>#s6) label,
+body:has(#m2:checked) .opt:has(>#s3) label,
+body:has(#m2:checked) .opt:has(>#s5) label,
+body:has(#m3:checked) .opt:has(>#s1) label,
+body:has(#m3:checked) .opt:has(>#s2) label,
+body:has(#m3:checked) .opt:has(>#s3) label,
+body:has(#m3:checked) .opt:has(>#s4) label,
+body:has(#s1:checked) .opt:has(>#m3) label,
+body:has(#s2:checked) .opt:has(>#m1) label,
+body:has(#s2:checked) .opt:has(>#m3) label,
+body:has(#s3:checked) .opt:has(>#m2) label,
+body:has(#s3:checked) .opt:has(>#m3) label,
+body:has(#s4:checked) .opt:has(>#m3) label,
+body:has(#s5:checked) .opt:has(>#m1) label,
+body:has(#s5:checked) .opt:has(>#m2) label,
+body:has(#s6:checked) .opt:has(>#m1) label{color:transparent;border-color:var(--ink);background:repeating-linear-gradient(45deg,transparent 0 7px,rgb(26 24 20/.2) 7px 8px);pointer-events:none}
+body:has(#m1:checked) .opt:has(>#s2) label *,
+body:has(#m1:checked) .opt:has(>#s5) label *,
+body:has(#m1:checked) .opt:has(>#s6) label *,
+body:has(#m2:checked) .opt:has(>#s3) label *,
+body:has(#m2:checked) .opt:has(>#s5) label *,
+body:has(#m3:checked) .opt:has(>#s1) label *,
+body:has(#m3:checked) .opt:has(>#s2) label *,
+body:has(#m3:checked) .opt:has(>#s3) label *,
+body:has(#m3:checked) .opt:has(>#s4) label *,
+body:has(#s1:checked) .opt:has(>#m3) label *,
+body:has(#s2:checked) .opt:has(>#m1) label *,
+body:has(#s2:checked) .opt:has(>#m3) label *,
+body:has(#s3:checked) .opt:has(>#m2) label *,
+body:has(#s3:checked) .opt:has(>#m3) label *,
+body:has(#s4:checked) .opt:has(>#m3) label *,
+body:has(#s5:checked) .opt:has(>#m1) label *,
+body:has(#s5:checked) .opt:has(>#m2) label *,
+body:has(#s6:checked) .opt:has(>#m1) label *{visibility:hidden}
+.why{display:grid;margin:-4px 0 12px;font-size:.875rem;font-weight:700;text-align:center}
+.why span{grid-area:1/1;visibility:hidden}
+body:has(#m1:checked) .why .m1,
+body:has(#m2:checked) .why .m2,
+body:has(#m3:checked) .why .m3,
+body:has(#s1:checked) .why .sv,
+body:has(#s2:checked) .why .sv,
+body:has(#s3:checked) .why .sv,
+body:has(#s4:checked) .why .sv,
+body:has(#s5:checked) .why .sv,
+body:has(#s6:checked) .why .sv{visibility:visible}
+@media (forced-colors:active){
+body:has(#m1:checked) .opt:has(>#s2) label,
+body:has(#m1:checked) .opt:has(>#s5) label,
+body:has(#m1:checked) .opt:has(>#s6) label,
+body:has(#m2:checked) .opt:has(>#s3) label,
+body:has(#m2:checked) .opt:has(>#s5) label,
+body:has(#m3:checked) .opt:has(>#s1) label,
+body:has(#m3:checked) .opt:has(>#s2) label,
+body:has(#m3:checked) .opt:has(>#s3) label,
+body:has(#m3:checked) .opt:has(>#s4) label,
+body:has(#s1:checked) .opt:has(>#m3) label,
+body:has(#s2:checked) .opt:has(>#m1) label,
+body:has(#s2:checked) .opt:has(>#m3) label,
+body:has(#s3:checked) .opt:has(>#m2) label,
+body:has(#s3:checked) .opt:has(>#m3) label,
+body:has(#s4:checked) .opt:has(>#m3) label,
+body:has(#s5:checked) .opt:has(>#m1) label,
+body:has(#s5:checked) .opt:has(>#m2) label,
+body:has(#s6:checked) .opt:has(>#m1) label{outline:1px dashed;outline-offset:-5px}
+}
 </style>
 </head>
 <body>
@@ -383,6 +470,7 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 <p class="folio"><span>ALiBarb</span><b>Объявления</b><span>Стр.&nbsp;2</span></p>
 <h2 id="h-price">Прайс</h2>
 <p class="hint">Нажмите, и&nbsp;выбор попадёт в&nbsp;сообщение WhatsApp.</p>
+<p class="why"><span class="m1">Арман делает мужскую, бороду и стрижку с бородой. Все услуги: выберите «Любой свободный мастер».</span><span class="m2">Тимур делает мужскую, под насадку, стрижку с бородой и окантовку. Все услуги: выберите «Любой свободный мастер».</span><span class="m3">Дмитрий делает только детскую и окантовку. Все услуги: выберите «Любой свободный мастер».</span></p>
 <div class="prices">
 <fieldset class="choice">
 <legend class="vh">Выберите услугу</legend>
@@ -416,11 +504,12 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 <p class="hint">Нажмите, и&nbsp;выбор попадёт в&nbsp;сообщение WhatsApp.</p>
 <fieldset class="choice">
 <legend class="vh">Выберите мастера</legend>
+<p class="why"><span class="sv">Не все мастера делают эту услугу. Все мастера: «Ещё не выбрал, подскажите».</span></p>
 <div class="masters">
 <div class="opt opt-any"><input type="radio" name="master" id="m0" checked><label class="any" for="m0">Любой свободный мастер</label></div>
 <div class="opt"><input type="radio" name="master" id="m1"><label for="m1"><b>Арман Сейтов</b><i>9 лет в профессии</i><span>Классические стрижки и борода. Ножницами работает чаще, чем машинкой.</span></label></div>
 <div class="opt"><input type="radio" name="master" id="m2"><label for="m2"><b>Тимур Ахметов</b><i>6 лет в профессии</i><span>Фейды и чёткий контур. Покажите фото, повторит длину.</span></label></div>
-<div class="opt"><input type="radio" name="master" id="m3"><label for="m3"><b>Дмитрий Ким</b><i>4 года в профессии</i><span>Детские и короткие стрижки. Спокойно договаривается с теми, кто боится машинки.</span></label></div>
+<div class="opt"><input type="radio" name="master" id="m3"><label for="m3"><b>Дмитрий Ким</b><i>4 года в профессии</i><span>Детские стрижки и окантовка. Спокойно договаривается с теми, кто боится машинки.</span></label></div>
 </div>
 </fieldset>
 </section>

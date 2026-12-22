@@ -54,6 +54,7 @@ legend{width:100%;padding:0 0 4px;font-size:min(.8125rem,6vw);text-transform:upp
 .book span{font-size:.8125rem}
 .book a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .book a:active,.call:active{transform:translateY(1px)}
+.why{display:grid;margin:4px 0 0;font-size:.8125rem;line-height:1.3}
 .note{display:none;background:var(--paper)}
 body:has(#s0:checked):has(#m0:checked) .s0m0,
 body:has(#s0:checked):has(#m1:checked) .s0m1,
@@ -99,6 +100,95 @@ footer a{display:inline-flex;align-items:center;min-height:48px;margin:0 8px}
   body{max-width:26rem;margin:32px auto;padding:0 24px 8px;box-shadow:0 10px 22px rgb(0 0 0/.5)}
   .book{position:static;margin-top:16px}
 }
+/* кто что делает: Арман — s1 s3 s4, Тимур — s1 s2 s4 s6, Дмитрий — s5 s6.
+   Несовместимое с выбором остаётся пустой заштрихованной клеткой, чтобы сетка не прыгала */
+body:has(#m1:checked) .opt:has(>#s2) input,
+body:has(#m1:checked) .opt:has(>#s5) input,
+body:has(#m1:checked) .opt:has(>#s6) input,
+body:has(#m2:checked) .opt:has(>#s3) input,
+body:has(#m2:checked) .opt:has(>#s5) input,
+body:has(#m3:checked) .opt:has(>#s1) input,
+body:has(#m3:checked) .opt:has(>#s2) input,
+body:has(#m3:checked) .opt:has(>#s3) input,
+body:has(#m3:checked) .opt:has(>#s4) input,
+body:has(#s1:checked) .opt:has(>#m3) input,
+body:has(#s2:checked) .opt:has(>#m1) input,
+body:has(#s2:checked) .opt:has(>#m3) input,
+body:has(#s3:checked) .opt:has(>#m2) input,
+body:has(#s3:checked) .opt:has(>#m3) input,
+body:has(#s4:checked) .opt:has(>#m3) input,
+body:has(#s5:checked) .opt:has(>#m1) input,
+body:has(#s5:checked) .opt:has(>#m2) input,
+body:has(#s6:checked) .opt:has(>#m1) input{visibility:hidden}
+body:has(#m1:checked) .opt:has(>#s2) label,
+body:has(#m1:checked) .opt:has(>#s5) label,
+body:has(#m1:checked) .opt:has(>#s6) label,
+body:has(#m2:checked) .opt:has(>#s3) label,
+body:has(#m2:checked) .opt:has(>#s5) label,
+body:has(#m3:checked) .opt:has(>#s1) label,
+body:has(#m3:checked) .opt:has(>#s2) label,
+body:has(#m3:checked) .opt:has(>#s3) label,
+body:has(#m3:checked) .opt:has(>#s4) label,
+body:has(#s1:checked) .opt:has(>#m3) label,
+body:has(#s2:checked) .opt:has(>#m1) label,
+body:has(#s2:checked) .opt:has(>#m3) label,
+body:has(#s3:checked) .opt:has(>#m2) label,
+body:has(#s3:checked) .opt:has(>#m3) label,
+body:has(#s4:checked) .opt:has(>#m3) label,
+body:has(#s5:checked) .opt:has(>#m1) label,
+body:has(#s5:checked) .opt:has(>#m2) label,
+body:has(#s6:checked) .opt:has(>#m1) label{color:transparent;border-color:var(--ink);background:repeating-linear-gradient(45deg,transparent 0 7px,rgb(26 24 20/.2) 7px 8px);pointer-events:none}
+body:has(#m1:checked) .opt:has(>#s2) label *,
+body:has(#m1:checked) .opt:has(>#s5) label *,
+body:has(#m1:checked) .opt:has(>#s6) label *,
+body:has(#m2:checked) .opt:has(>#s3) label *,
+body:has(#m2:checked) .opt:has(>#s5) label *,
+body:has(#m3:checked) .opt:has(>#s1) label *,
+body:has(#m3:checked) .opt:has(>#s2) label *,
+body:has(#m3:checked) .opt:has(>#s3) label *,
+body:has(#m3:checked) .opt:has(>#s4) label *,
+body:has(#s1:checked) .opt:has(>#m3) label *,
+body:has(#s2:checked) .opt:has(>#m1) label *,
+body:has(#s2:checked) .opt:has(>#m3) label *,
+body:has(#s3:checked) .opt:has(>#m2) label *,
+body:has(#s3:checked) .opt:has(>#m3) label *,
+body:has(#s4:checked) .opt:has(>#m3) label *,
+body:has(#s5:checked) .opt:has(>#m1) label *,
+body:has(#s5:checked) .opt:has(>#m2) label *,
+body:has(#s6:checked) .opt:has(>#m1) label *{visibility:hidden}
+.why span{grid-area:1/1;visibility:hidden}
+body:has(#m1:checked) .why .m1,
+body:has(#m2:checked) .why .m2,
+body:has(#m3:checked) .why .m3,
+body:has(#s1:checked) .why .sv,
+body:has(#s2:checked) .why .sv,
+body:has(#s3:checked) .why .sv,
+body:has(#s4:checked) .why .sv,
+body:has(#s5:checked) .why .sv,
+body:has(#s6:checked) .why .sv{visibility:visible}
+body:has(#m1:checked) .why .sv,
+body:has(#m2:checked) .why .sv,
+body:has(#m3:checked) .why .sv{visibility:hidden}
+@media (forced-colors:active){
+body:has(#m1:checked) .opt:has(>#s2) label,
+body:has(#m1:checked) .opt:has(>#s5) label,
+body:has(#m1:checked) .opt:has(>#s6) label,
+body:has(#m2:checked) .opt:has(>#s3) label,
+body:has(#m2:checked) .opt:has(>#s5) label,
+body:has(#m3:checked) .opt:has(>#s1) label,
+body:has(#m3:checked) .opt:has(>#s2) label,
+body:has(#m3:checked) .opt:has(>#s3) label,
+body:has(#m3:checked) .opt:has(>#s4) label,
+body:has(#s1:checked) .opt:has(>#m3) label,
+body:has(#s2:checked) .opt:has(>#m1) label,
+body:has(#s2:checked) .opt:has(>#m3) label,
+body:has(#s3:checked) .opt:has(>#m2) label,
+body:has(#s3:checked) .opt:has(>#m3) label,
+body:has(#s4:checked) .opt:has(>#m3) label,
+body:has(#s5:checked) .opt:has(>#m1) label,
+body:has(#s5:checked) .opt:has(>#m2) label,
+body:has(#s6:checked) .opt:has(>#m1) label{outline:1px dashed;outline-offset:-5px}
+}
 </style>
 </head>
 <body>
@@ -111,24 +201,25 @@ footer a{display:inline-flex;align-items:center;min-height:48px;margin:0 8px}
 <fieldset>
 <legend>Услуга</legend>
 <div class="grid">
-<div class="opt any"><input type="radio" name="service" id="s0" checked><label for="s0">Не&nbsp;знаю, подскажите</label></div>
-<div class="opt"><input type="radio" name="service" id="s1"><label for="s1">Мужская стрижка<b>7&nbsp;000&nbsp;₸</b></label></div>
-<div class="opt"><input type="radio" name="service" id="s2"><label for="s2">Под одну насадку<b>3&nbsp;500&nbsp;₸</b></label></div>
-<div class="opt"><input type="radio" name="service" id="s3"><label for="s3">Борода<b>4&nbsp;500&nbsp;₸</b></label></div>
-<div class="opt"><input type="radio" name="service" id="s4"><label for="s4">Стрижка и&nbsp;борода<b>10&nbsp;500&nbsp;₸</b></label></div>
-<div class="opt"><input type="radio" name="service" id="s5"><label for="s5">Детская до&nbsp;12&nbsp;лет<b>5&nbsp;000&nbsp;₸</b></label></div>
-<div class="opt"><input type="radio" name="service" id="s6"><label for="s6">Окантовка<b>2&nbsp;500&nbsp;₸</b></label></div>
+<div class="opt any"><input type="radio" name="service" id="s0" checked><label for="s0"><span>Не&nbsp;знаю, подскажите</span></label></div>
+<div class="opt"><input type="radio" name="service" id="s1"><label for="s1"><span>Мужская стрижка</span><b>7&nbsp;000&nbsp;₸</b></label></div>
+<div class="opt"><input type="radio" name="service" id="s2"><label for="s2"><span>Под одну насадку</span><b>3&nbsp;500&nbsp;₸</b></label></div>
+<div class="opt"><input type="radio" name="service" id="s3"><label for="s3"><span>Борода</span><b>4&nbsp;500&nbsp;₸</b></label></div>
+<div class="opt"><input type="radio" name="service" id="s4"><label for="s4"><span>Стрижка и&nbsp;борода</span><b>10&nbsp;500&nbsp;₸</b></label></div>
+<div class="opt"><input type="radio" name="service" id="s5"><label for="s5"><span>Детская до&nbsp;12&nbsp;лет</span><b>5&nbsp;000&nbsp;₸</b></label></div>
+<div class="opt"><input type="radio" name="service" id="s6"><label for="s6"><span>Окантовка</span><b>2&nbsp;500&nbsp;₸</b></label></div>
 </div>
 </fieldset>
 <fieldset class="master">
 <legend>Мастер (по&nbsp;желанию)</legend>
 <div class="grid four">
-<div class="opt none"><input type="radio" name="master" id="m0" checked><label for="m0">Любой</label></div>
-<div class="opt"><input type="radio" name="master" id="m1"><label for="m1">Арман</label></div>
-<div class="opt"><input type="radio" name="master" id="m2"><label for="m2">Тимур</label></div>
-<div class="opt"><input type="radio" name="master" id="m3"><label for="m3">Дмитрий</label></div>
+<div class="opt none"><input type="radio" name="master" id="m0" checked><label for="m0"><span>Любой</span></label></div>
+<div class="opt"><input type="radio" name="master" id="m1"><label for="m1"><span>Арман</span></label></div>
+<div class="opt"><input type="radio" name="master" id="m2"><label for="m2"><span>Тимур</span></label></div>
+<div class="opt"><input type="radio" name="master" id="m3"><label for="m3"><span>Дмитрий</span></label></div>
 </div>
 </fieldset>
+<p class="why"><span class="m1">Арман: мужская, борода, стрижка с бородой. Все услуги: «Любой».</span><span class="m2">Тимур: всё, кроме бороды и детской. Все услуги: «Любой».</span><span class="m3">Дмитрий: детская и окантовка. Все услуги: «Любой».</span><span class="sv">Не все мастера делают эту услугу. Все мастера: «Не знаю, подскажите».</span></p>
 <div class="book">
 <p class="note">Услугу и&nbsp;мастера уточните в&nbsp;сообщении</p>
 <a class="s0m0" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F.%0A%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D1%83%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C.%0A%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%3A%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B9%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9.%0A%D0%A3%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20" rel="noopener noreferrer"><b>Записаться в&nbsp;WhatsApp</b><span>Услугу подберём, любой мастер</span></a>
