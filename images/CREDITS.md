@@ -12,7 +12,9 @@
 `paper.webp` — текстура бумаги, сгенерирована локально для этого проекта (не из внешних источников).
 `wood.avif` — столешница «Wood Table Worn», Poly Haven, лицензия CC0: https://polyhaven.com/a/wood_table_worn (уменьшена, чуть затемнена, AVIF).
 
-Предметы на столе (Unsplash, фон удалён локально, у чашки дорисована ручка):
-- `shears.webp` — Matt Artz, https://unsplash.com/photos/gray-steel-scissors-SmocKx2oDZc
+Предметы на столе (Unsplash, фон удалён локально):
+- `shears.webp` — Behnam Norouzi, https://unsplash.com/photos/a-pair-of-scissors-on-a-table-5aQDudtFEHo
 - `razor.webp` — Wilhelm Gunkel, https://unsplash.com/photos/a-knife-with-a-black-handle-on-a-white-background-AsE72Q1b_5I
-- `coffee.webp` — Tim Schmidbauer, https://unsplash.com/photos/latte-with-leaf-latte-art-gFpPhn4PFHQ
+- `coffee.webp` — Lex Sirikiat, https://unsplash.com/photos/flat-lay-photography-of-coffee-art-7WxWwqjRZcY
+
+`crease-*.webp` — заломы по углам газеты, нарисованы локально.

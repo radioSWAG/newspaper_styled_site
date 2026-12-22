@@ -276,7 +276,7 @@ h1{padding-bottom:.14em}
 /* Мелочи на столе: только там, где по бокам листа виден стол */
 .desk{display:none}
 @media (min-width:48em){
-  .nav a{min-height:58px;font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em}
+  .nav a{min-height:58px;font-size:1.5rem;text-transform:uppercase;letter-spacing:.02em;font-size:min(1.5rem,2.6vw)}
 }
 @media (min-width:86em){
   html{overflow-x:clip}
@@ -294,9 +294,26 @@ h1{padding-bottom:.14em}
   .desk{display:block}
   .desk img{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(6px 10px 7px rgb(0 0 0/.55))}
   /* крупные предметы частью свисают за край окна */
-  .desk .shears{right:calc(100% - 26px);width:min(360px,calc((100vw - 100%)/2 + 110px));top:480px}
-  .desk .coffee{left:calc(100% - 44px);width:min(300px,calc((100vw - 100%)/2 + 90px));top:31%;filter:drop-shadow(4px 5px 3px rgb(0 0 0/.55)) drop-shadow(18px 24px 16px rgb(0 0 0/.55))}
-  .desk .razor{left:22%;top:100%;width:600px;margin-top:-4px}
+  .desk .shears{right:calc(100% - 44px);width:min(340px,calc((100vw - 100%)/2 + 58px));top:480px;filter:saturate(.45) drop-shadow(6px 10px 7px rgb(0 0 0/.55))}
+  .desk .coffee{left:calc(100% - 50px);width:min(280px,calc((100vw - 100%)/2 + 62px));top:31%;filter:saturate(.7) drop-shadow(4px 5px 3px rgb(0 0 0/.55)) drop-shadow(18px 24px 16px rgb(0 0 0/.55))}
+  .desk .razor{left:22%;top:100%;width:600px;margin-top:14px}
+  /* кнопка уходит на стол и не закрывает колонки */
+  .float{width:clamp(8rem,calc((100vw - 74rem)/2 + 32px),10rem);right:6px}
+  .float a{padding:8px 6px}
+  .float b{font-size:1.125rem}
+}
+@media (min-width:48em){
+  body{background:url("images/crease-tl.webp") 0 0/300px no-repeat,url("images/crease-tr.webp") 100% 0/300px no-repeat,url("images/crease-bl.webp") 0 100%/300px no-repeat,url("images/crease-br.webp") 100% 100%/300px no-repeat,linear-gradient(90deg,rgb(122 98 52/.13),transparent 48px,transparent calc(100% - 48px),rgb(122 98 52/.13)),var(--paper) url("images/paper.webp") 0 0/320px}
+}
+@media (min-width:48em) and (max-width:63.99em){
+  .lead>.fix-col{flex-basis:100%;padding-left:0;border-left:0}
+}
+#h-contacts{font-size:min(clamp(1.75rem,1.3rem + 2vw,2.75rem),5.4vw)}
+.masters b{font-size:min(1.5rem,6.4vw)}
+@media (min-width:48em){
+  .masters{display:flex;flex-wrap:wrap}
+  .masters .opt{flex:1 1 8.5em}
+  .masters .opt-any{flex-basis:100%}
 }
 </style>
 </head>
@@ -445,8 +462,8 @@ h1{padding-bottom:.14em}
 <p><a href="#top">Наверх</a></p>
 </footer>
 <div class="desk" aria-hidden="true">
-<img class="coffee" src="images/coffee.webp" width="435" height="360" alt="" loading="lazy">
-<img class="shears" src="images/shears.webp" width="433" height="760" alt="" loading="lazy">
+<img class="coffee" src="images/coffee.webp" width="600" height="602" alt="" loading="lazy">
+<img class="shears" src="images/shears.webp" width="364" height="758" alt="" loading="lazy">
 <img class="razor" src="images/razor.webp" width="1040" height="289" alt="" loading="lazy">
 </div>
 
