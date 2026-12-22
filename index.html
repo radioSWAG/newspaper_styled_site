@@ -222,7 +222,7 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 @supports not selector(:has(*)){.book .s0m0{display:flex}}
 @media (min-width:48em){
   .masters{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .float{left:auto;width:19rem;right:max(20px,env(safe-area-inset-right));bottom:20px;transform:rotate(-2deg)}
+  .float{left:auto;width:19rem;right:max(20px,env(safe-area-inset-right));bottom:20px;transform:rotate(1deg)}
 }
 @media (max-height:30em){
   :root{--dock:calc(4.5rem + env(safe-area-inset-bottom))}
@@ -296,11 +296,10 @@ h1{padding-bottom:.14em}
   /* крупные предметы частью свисают за край окна */
   .desk .shears{right:calc(100% - 44px);width:min(230px,calc((100vw - 100%)/2 + 46px));top:430px}
   .desk .razor{left:22%;top:100%;width:600px;margin-top:14px}
-  /* крупная кнопка записи: вдвое больше прежней, по просьбе пользователя */
-  .float{width:20rem;right:10px}
-  .float a{min-height:200px;padding:20px 16px;border-width:6px;outline-width:4px}
-  .float b{font-size:2.25rem}
-  .float span{font-size:1.5rem;line-height:1.25}
+  /* кнопка уходит на стол и не закрывает колонки */
+  .float{width:clamp(8rem,calc((100vw - 74rem)/2 + 32px),10rem);right:6px}
+  .float a{padding:8px 6px}
+  .float b{font-size:1.125rem}
 }
 @media (min-width:48em){
   body{background:url("images/crease-tl.webp") 0 0/300px no-repeat,url("images/crease-tr.webp") 100% 0/300px no-repeat,url("images/crease-bl.webp") 0 100%/300px no-repeat,url("images/crease-br.webp") 100% 100%/300px no-repeat,linear-gradient(90deg,rgb(122 98 52/.13),transparent 48px,transparent calc(100% - 48px),rgb(122 98 52/.13)),var(--paper) url("images/paper.webp") 0 0/320px}
@@ -314,6 +313,33 @@ h1{padding-bottom:.14em}
   .masters{display:flex;flex-wrap:wrap}
   .masters .opt{flex:1 1 8.5em}
   .masters .opt-any{flex-basis:100%}
+}
+@media (min-width:48em) and (hover:hover){
+  .book a:hover{background:#4a1f14;box-shadow:0 14px 26px rgb(0 0 0/.55)}
+}
+@media (min-width:48em) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  .book a{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+  .book a:hover{transform:translateY(-6px) rotate(-1.5deg) scale(1.04)}
+}
+/* снимок в прайсе меняется вместе с выбранной услугой */
+.pick .ph img,.pick figcaption span{display:none}
+body:has(#s0:checked) .pick .ph img.p0,
+body:has(#s1:checked) .pick .ph img.p1,
+body:has(#s2:checked) .pick .ph img.p2,
+body:has(#s3:checked) .pick .ph img.p3,
+body:has(#s4:checked) .pick .ph img.p4,
+body:has(#s5:checked) .pick .ph img.p5,
+body:has(#s6:checked) .pick .ph img.p6{display:block}
+body:has(#s0:checked) .pick figcaption .p0,
+body:has(#s1:checked) .pick figcaption .p1,
+body:has(#s2:checked) .pick figcaption .p2,
+body:has(#s3:checked) .pick figcaption .p3,
+body:has(#s4:checked) .pick figcaption .p4,
+body:has(#s5:checked) .pick figcaption .p5,
+body:has(#s6:checked) .pick figcaption .p6{display:inline}
+@supports not selector(:has(*)){
+  .pick .ph img.p0{display:block}
+  .pick figcaption .p0{display:inline}
 }
 </style>
 </head>
@@ -394,9 +420,16 @@ h1{padding-bottom:.14em}
 <div class="opt"><input type="radio" name="service" id="s6"><label for="s6"><b>Окантовка</b><span class="val">2&nbsp;500&nbsp;₸</span><i>15 минут</i></label></div>
 </div>
 </fieldset>
-<figure class="scissors">
-<div class="ph"><img src="images/scissors-400.webp" srcset="images/scissors-400.webp 400w, images/scissors-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="400" height="500" alt="Руки с расчёской и ножницами подстригают прядь волос" loading="lazy" decoding="async"></div>
-<figcaption>Ножницы: там, где машинка не&nbsp;справится. Фото иллюстративное.</figcaption>
+<figure class="scissors pick">
+<div class="ph"><img class="p0" src="images/cut-0-400.webp" srcset="images/cut-0-400.webp 400w, images/cut-0-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Рисунок: человек в барберском кресле, вместо волос знак вопроса" loading="lazy" decoding="async">
+<img class="p1" src="images/cut-1-400.webp" srcset="images/cut-1-400.webp 400w, images/cut-1-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер стрижёт волосы филировочными ножницами по расчёске" loading="lazy" decoding="async">
+<img class="p2" src="images/cut-2-400.webp" srcset="images/cut-2-400.webp 400w, images/cut-2-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер ровняет машинкой короткую стрижку" loading="lazy" decoding="async">
+<img class="p3" src="images/cut-3-400.webp" srcset="images/cut-3-400.webp 400w, images/cut-3-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер подстригает клиенту бороду ножницами" loading="lazy" decoding="async">
+<img class="p4" src="images/cut-4-400.webp" srcset="images/cut-4-400.webp 400w, images/cut-4-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Клиенту с бородой и свежей стрижкой подравнивают бороду" loading="lazy" decoding="async">
+<img class="p5" src="images/cut-5-400.webp" srcset="images/cut-5-400.webp 400w, images/cut-5-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мальчик с аккуратной стрижкой сидит в накидке в кресле" loading="lazy" decoding="async">
+<img class="p6" src="images/cut-6-400.webp" srcset="images/cut-6-400.webp 400w, images/cut-6-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер делает окантовку машинкой за ухом" loading="lazy" decoding="async">
+</div>
+<figcaption><span class="p0">Ещё не выбрали? Подскажем прямо в кресле. Рисунок редакции.</span><span class="p1">Мужская стрижка: ножницы и расчёска. Фото иллюстративное.</span><span class="p2">Под одну насадку: быстро и ровно. Фото иллюстративное.</span><span class="p3">Борода: форма и контур. Фото иллюстративное.</span><span class="p4">Стрижка и борода за один визит. Фото иллюстративное.</span><span class="p5">Детская стрижка, до 12 лет. Фото иллюстративное.</span><span class="p6">Окантовка: чистая линия сзади. Фото иллюстративное.</span></figcaption>
 </figure>
 </div>
 </section>
@@ -458,7 +491,7 @@ h1{padding-bottom:.14em}
 
 <footer class="wrap">
 <p><b>ALiBarb.</b> Демонстрационный проект: заведение, мастера, адрес, телефон и&nbsp;цены вымышлены.</p>
-<p>Фото иллюстративные, Unsplash: Hai Phung, Gulom Nazarov, Nathon Oski. Обрезаны и&nbsp;переведены в&nbsp;чёрно-белые.</p>
+<p>Фото иллюстративные, Unsplash: Hai Phung, Gulom Nazarov, Nathon Oski, Mitchell Orr, Mr&nbsp;Shave, Ibrahim guetar. Обрезаны и&nbsp;переведены в&nbsp;чёрно-белые.</p>
 <p><a href="#top">Наверх</a></p>
 </footer>
 <div class="desk" aria-hidden="true">
