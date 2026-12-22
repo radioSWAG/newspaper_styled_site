@@ -11,8 +11,8 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="ALiBarb — барбершоп в Астане">
 <meta property="og:description" content="Стрижки и борода на улице Достык. Запись по телефону или в WhatsApp.">
-<meta name="theme-color" content="#D8CFBA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D8CFBA'/%3E%3Ctext x='16' y='26' font-family='Georgia,serif' font-weight='900' font-size='28' text-anchor='middle' fill='%231A1814'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#E7E4DB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E7E4DB'/%3E%3Ctext x='16' y='26' font-family='Georgia,serif' font-weight='900' font-size='28' text-anchor='middle' fill='%231A1814'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Masthead";font-weight:700;font-display:swap;src:url("fonts/unifrakturcook-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Playfair";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/playfair-display-cyrillic-900-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -30,14 +30,14 @@
 @font-face{font-family:"Tenge";font-display:swap;src:url("fonts/tenge.woff2") format("woff2");unicode-range:U+20B8}
 
 :root{
-  --paper:#D8CFBA; --ink:#1A1814; --ink2:#45413A;
+  --paper:#E7E4DB; --ink:#1A1814; --ink2:#45413A;
   --head:"Playfair",Georgia,serif; --body:"PT Serif",Georgia,serif;
   --pad-l:max(12px,env(safe-area-inset-left)); --pad-r:max(12px,env(safe-area-inset-right));
   --dock:calc(5.5rem + env(safe-area-inset-bottom));
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-bottom:var(--dock)}
-body{margin:0;padding-bottom:var(--dock);background:var(--paper) url("images/paper.webp") 0 0/360px;color:var(--ink);font:1rem/1.45 var(--body);overflow-wrap:break-word}
+body{margin:0;padding-bottom:var(--dock);background:var(--paper) url("images/paper.webp") 0 0/256px;color:var(--ink);font:1rem/1.45 var(--body);overflow-wrap:break-word}
 h1,h2,p,figure,ul,fieldset,address{margin:0}
 ul{padding:0;list-style:none}
 h1,h2{font-family:var(--head);font-weight:900;text-align:center;text-wrap:balance}
@@ -85,8 +85,8 @@ h1{font-size:min(12.5vw,4rem);line-height:.98;-webkit-text-stroke:.018em var(--i
 
 /* Фото: чёрная краска на бумаге и типографский растр */
 .ph{position:relative;border:1px solid}
-.ph img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05) brightness(1.35);mix-blend-mode:multiply}
-.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,var(--paper) 0 .7px,transparent 1.2px) 0 0/3px 3px;opacity:.28}
+.ph img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(.95) brightness(1.35);mix-blend-mode:multiply}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:#34312b;mix-blend-mode:lighten}
 figcaption{padding-block:5px;border-bottom:1px solid;font-style:italic;font-size:.8125rem;line-height:1.35;color:var(--ink2)}
 
 /* Объявления */
@@ -143,8 +143,6 @@ footer a{display:inline-flex;align-items:center;justify-content:center;min-heigh
   .ear a{display:flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;font:900 min(1.25rem,1.7vw)/1 var(--head);font-variant-numeric:lining-nums}
   .ear b{display:block;font:900 min(1.25rem,2.2vw)/1.6 var(--head);font-variant-numeric:lining-nums}
   h1{font-size:min(7.5vw,6rem)}
-  .lead{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"story story photo photo photo photo";gap:20px 24px}
-  .story{padding-right:12px;border-right:1px solid}
   .prices figure{max-width:30rem;margin-inline:auto}
   .news{grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:24px}
   .letters{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -154,16 +152,6 @@ footer a{display:inline-flex;align-items:center;justify-content:center;min-heigh
   :root{--pad-l:max(32px,env(safe-area-inset-left));--pad-r:max(32px,env(safe-area-inset-right))}
   .title{font-size:min(10vw,8.5rem)}
   .section{padding-block:28px}
-  .lead{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"story photo"}
-  .story{padding-right:24px}
-  .fix-col{display:flex;flex-direction:column;gap:20px}
-  .brief{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:12px;padding-bottom:4px;border-bottom:1px solid}
-  .brief h2{margin:0;padding-block:4px;border-block:3px double;font-size:1.5rem}
-  .brief p{max-width:none;padding-bottom:10px;border-bottom:1px solid}
-  .brief p:last-child{border-bottom:0}
-  .story h2{font-size:min(1.75rem,2.6vw)}
-  .clipper img{aspect-ratio:16/10;object-fit:cover}
-  .story{font-size:1.125rem}
   .scissors img{aspect-ratio:4/3;object-fit:cover}
   .prices{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
   .prices figure{margin:0}
@@ -231,6 +219,49 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
   .float{left:auto;width:17rem;bottom:8px}
   .book a{min-height:48px;padding-block:4px}
 }
+
+/* Газетная вёрстка */
+.folio{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;margin-bottom:12px;padding-block:3px;border-top:3px solid;border-bottom:1px solid;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.folio b{text-align:center}
+
+.deck{margin:12px auto 16px;max-width:44rem;padding:0;border:0;font:inherit;text-align:center}
+.deck p{margin-inline:auto}
+.deck p:first-child{font:900 clamp(1.125rem,1rem + .8vw,1.625rem)/1.2 var(--head)}
+.deck p+p{margin-top:8px;font:italic 400 clamp(1rem,.95rem + .4vw,1.25rem)/1.3 var(--head)}
+.deck p+p::before{content:"";display:block;width:64px;margin:0 auto 8px;border-top:1px solid}
+.deck::after{content:"";display:block;margin-top:12px;border-top:3px double}
+.byline{margin:0 auto 8px;padding-bottom:4px;border-bottom:1px solid;text-align:center;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.dateline{font-weight:700;text-transform:uppercase;font-size:.875em;letter-spacing:.04em}
+.dateline::after{content:" —"}
+.story h3{margin:12px 0 6px;font:900 1.125rem/1.2 var(--head);text-align:center}
+.more{display:none}
+.section h2{letter-spacing:.005em}
+#h-price,#h-masters,#h-letters{text-transform:uppercase;font-size:min(clamp(2rem,1.5rem + 2vw,3rem),8.5vw)}
+
+@media (min-width:48em){
+  html{background:#3B3833}
+  body{max-width:80rem;min-height:100vh;margin:0 auto;box-shadow:0 0 0 1px #1A1814,0 0 40px 8px rgb(0 0 0/.55);
+    background:var(--paper) url("images/paper.webp") 0 0/256px}
+  .more{display:block}
+}
+@media (min-width:64em){
+}
+.lead>.fix-col{display:flex;flex-direction:column;gap:20px}
+.fix h2,.brief h2{text-align:left;font-size:1.375rem}
+.brief h2{margin:0;padding-block:4px;border-block:3px double}
+.brief p{max-width:none;padding-block:10px;border-bottom:1px solid}
+h1{padding-bottom:.14em}
+.mail{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media (min-width:48em){
+  .lead{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+  .lead>.story{order:1;flex:4 1 16em}
+  .lead>.clipper{order:2;flex:5 1 18em;padding-left:24px;border-left:1px solid}
+  .lead>.fix-col{order:3;flex:3 1 14em;padding-left:24px;border-left:1px solid}
+  .brief{display:block}
+  .mail{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+  .letters{grid-template-columns:minmax(0,1fr)}
+  .book a:focus-visible{outline-color:var(--paper);box-shadow:0 0 0 10px var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -254,7 +285,10 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 <main id="main" class="wrap">
 <section class="section hero" aria-labelledby="h-main">
 <h1 id="h-main">Город идёт стричься</h1>
-<p class="deck">На улице Достык принимают три мастера. Редакция напечатала, кто что умеет и&nbsp;сколько это стоит</p>
+<div class="deck">
+<p>Три мастера принимают на улице Достык ежедневно</p>
+<p>Услугу и&nbsp;мастера теперь выбирают прямо в&nbsp;газете, а&nbsp;сообщение в&nbsp;WhatsApp составляется само</p>
+</div>
 <div class="lead">
 <figure class="clipper">
 <div class="ph"><img src="images/clipper-480.webp" srcset="images/clipper-480.webp 480w, images/clipper-960.webp 960w" sizes="(min-width:64em) 36vw, (min-width:48em) 62vw, 94vw" width="480" height="600" alt="Мастер подравнивает машинкой волосы у клиента за ухом" fetchpriority="high"></div>
@@ -262,14 +296,36 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 </figure>
 <div class="story">
 <h2>Запись без звонков</h2>
-<p class="just drop">Выберите услугу в&nbsp;объявлениях и&nbsp;мастера в&nbsp;списке. Сообщение для WhatsApp соберётся само, останется дописать удобное время и&nbsp;отправить.</p>
+<p class="byline">От редакции</p>
+<div class="cols">
+<p class="just"><span class="dateline">Астана</span> Выберите услугу в&nbsp;объявлениях и&nbsp;мастера в&nbsp;списке. Сообщение для WhatsApp соберётся само, останется дописать удобное время и&nbsp;отправить.</p>
 <p class="just">Не&nbsp;знаете, что выбрать, просто нажмите кнопку записи. Мастер посмотрит, спросит и&nbsp;предложит.</p>
+<div class="more">
+<h3>О чём спросят в&nbsp;кресле</h3>
+<p class="just">Сначала мастер уточнит, как вы носите волосы каждый день: укладываете или нет, на&nbsp;какую сторону, под шапку или без.</p>
+<p class="just">Потом договорятся о&nbsp;длине. Фото помогает, но&nbsp;не&nbsp;обязательно: можно назвать номер насадки или показать пальцами.</p>
+<p class="just">Под конец проверяют окантовку и&nbsp;показывают затылок в&nbsp;зеркале. Если что-то не&nbsp;так, скажите сразу.</p>
 </div>
+</div>
+</div>
+<aside class="fix-col" aria-label="Поправка и короткие заметки">
+<div class="fix">
+<h2>Поправка</h2>
+<p class="just">Если дома нашли торчащий волос или кривую линию, приходите в&nbsp;течение семи дней. Исправим бесплатно.</p>
+<p class="just">Редакция приносит извинения затылку.</p>
+</div>
+<div class="brief">
+<h2>Коротко</h2>
+<p><b>Перед визитом.</b> Приходите без укладки: так видно, как волосы лежат на самом деле.</p>
+<p><b>О&nbsp;снимках.</b> Фото прошлой удачной стрижки объясняет лучше слов. Сохраните его в&nbsp;телефоне.</p>
+<p><b>Домашнее.</b> Бороду расчёсывайте сверху вниз, пока она чуть влажная. Так проще увидеть, где пора подравнять.</p>
+</div>
+</aside>
 </div>
 </section>
 
 <section class="section" id="price" aria-labelledby="h-price">
-<p class="rubric caps">Объявления</p>
+<p class="folio"><span>ALiBarb</span><b>Объявления</b><span>Стр.&nbsp;2</span></p>
 <h2 id="h-price">Прайс</h2>
 <p class="hint">Нажмите, и&nbsp;выбор попадёт в&nbsp;сообщение WhatsApp.</p>
 <div class="prices">
@@ -293,7 +349,7 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 </section>
 
 <section class="section" id="masters" aria-labelledby="h-masters">
-<p class="rubric caps">Кто стрижёт</p>
+<p class="folio"><span>ALiBarb</span><b>Мастерская</b><span>Стр.&nbsp;3</span></p>
 <h2 id="h-masters">Мастера</h2>
 <p class="hint">Нажмите, и&nbsp;выбор попадёт в&nbsp;сообщение WhatsApp.</p>
 <fieldset class="choice">
@@ -307,34 +363,22 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 </fieldset>
 </section>
 
-<section class="section news" aria-label="Поправка">
-<div class="fix-col">
-<div class="fix">
-<h2>Поправка</h2>
-<p class="just">Если дома нашли торчащий волос или кривую линию, приходите в&nbsp;течение семи дней. Исправим бесплатно.</p>
-<p class="just">Редакция приносит извинения затылку.</p>
-</div>
-<div class="brief">
-<h2>Коротко</h2>
-<p><b>Перед визитом.</b> Приходите без укладки: так видно, как волосы лежат на самом деле.</p>
-<p><b>О&nbsp;снимках.</b> Фото прошлой удачной стрижки объясняет лучше слов. Сохраните его в&nbsp;телефоне.</p>
-<p><b>Домашнее.</b> Бороду расчёсывайте сверху вниз, пока она чуть влажная. Так проще увидеть, где пора подравнять.</p>
-</div>
-</div>
-<figure class="beard">
-<div class="ph"><img src="images/beard-400.webp" srcset="images/beard-400.webp 400w, images/beard-800.webp 800w" sizes="(min-width:64em) 36vw, (min-width:48em) 46vw, 94vw" width="400" height="400" alt="Мастер подравнивает бороду клиента ножницами" loading="lazy" decoding="async"></div>
-<figcaption>Бороду проверяем дважды. Фото иллюстративное.</figcaption>
-</figure>
-</section>
+
 
 <section class="section" id="letters" aria-labelledby="h-letters">
-<p class="rubric caps">Письма в&nbsp;редакцию</p>
+<p class="folio"><span>ALiBarb</span><b>Письма в&nbsp;редакцию</b><span>Стр.&nbsp;4</span></p>
 <h2 id="h-letters">Нам пишут</h2>
+<div class="mail">
 <div class="letters">
 <details><summary>Можно без записи?</summary><p>Можно, если есть свободное кресло. Чтобы не&nbsp;ждать, лучше написать заранее.</p><p class="sign">Редакция</p></details>
 <details><summary>Можно с&nbsp;ребёнком?</summary><p>Да, стрижём детей до&nbsp;12&nbsp;лет. Взрослый всё это время остаётся рядом.</p><p class="sign">Редакция</p></details>
 <details><summary>Что если опаздываю?</summary><p>Напишите. Если опоздание больше 15&nbsp;минут, предложим другое время.</p><p class="sign">Редакция</p></details>
 <details><summary>Как оплатить?</summary><p>Наличными, картой или переводом.</p><p class="sign">Редакция</p></details>
+</div>
+<figure class="beard">
+<div class="ph"><img src="images/beard-400.webp" srcset="images/beard-400.webp 400w, images/beard-800.webp 800w" sizes="(min-width:64em) 36vw, (min-width:48em) 46vw, 94vw" width="400" height="400" alt="Мастер подравнивает бороду клиента ножницами" loading="lazy" decoding="async"></div>
+<figcaption>Бороду проверяем дважды. Фото иллюстративное.</figcaption>
+</figure>
 </div>
 </section>
 
