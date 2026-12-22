@@ -296,10 +296,11 @@ h1{padding-bottom:.14em}
   /* крупные предметы частью свисают за край окна */
   .desk .shears{right:calc(100% - 44px);width:min(230px,calc((100vw - 100%)/2 + 46px));top:430px}
   .desk .razor{left:22%;top:100%;width:600px;margin-top:14px}
-  /* кнопка уходит на стол и не закрывает колонки */
-  .float{width:clamp(8rem,calc((100vw - 74rem)/2 + 32px),10rem);right:6px}
-  .float a{padding:8px 6px}
-  .float b{font-size:1.125rem}
+  /* крупная кнопка записи: вдвое больше прежней, по просьбе пользователя */
+  .float{width:20rem;right:10px}
+  .float a{min-height:200px;padding:20px 16px;border-width:6px;outline-width:4px}
+  .float b{font-size:2.25rem}
+  .float span{font-size:1.5rem;line-height:1.25}
 }
 @media (min-width:48em){
   body{background:url("images/crease-tl.webp") 0 0/300px no-repeat,url("images/crease-tr.webp") 100% 0/300px no-repeat,url("images/crease-bl.webp") 0 100%/300px no-repeat,url("images/crease-br.webp") 100% 100%/300px no-repeat,linear-gradient(90deg,rgb(122 98 52/.13),transparent 48px,transparent calc(100% - 48px),rgb(122 98 52/.13)),var(--paper) url("images/paper.webp") 0 0/320px}
