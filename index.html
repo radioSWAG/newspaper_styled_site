@@ -17,10 +17,6 @@
 <link rel="preload" href="fonts/playfair-display-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/unifrakturcook-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-display-cyrillic-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/pt-serif-cyrillic-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/pt-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/playfair-display-cyrillic-700-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/pt-serif-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Masthead";font-weight:700;font-display:swap;src:url("fonts/unifrakturcook-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Playfair";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/playfair-display-cyrillic-900-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -113,7 +109,6 @@ figcaption{padding-block:5px;border-bottom:1px solid;font-style:italic;font-size
 .fix{align-self:start;border:2px solid;padding:12px}
 .fix h2{font-size:1.75rem}
 .brief{display:none}
-.beard img{aspect-ratio:3/2;object-fit:cover;object-position:50% 0}
 
 /* Письма */
 .letters{display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px;align-items:start}
@@ -262,15 +257,12 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 .brief h2{margin:0;padding-block:4px;border-block:3px double}
 .brief p{max-width:none;padding-block:10px;border-bottom:1px solid}
 h1{padding-bottom:.14em}
-.mail{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
 @media (min-width:48em){
   .lead{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
   .lead>.story{order:1;flex:4 1 16em}
   .lead>.clipper{order:2;flex:5 1 18em;padding-left:24px;border-left:1px solid}
   .lead>.fix-col{order:3;flex:3 1 14em;padding-left:24px;border-left:1px solid}
   .brief{display:block}
-  .mail{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
-  .letters{grid-template-columns:minmax(0,1fr)}
   .book a:focus-visible{outline-color:var(--paper);box-shadow:0 0 0 10px var(--ink)}
 }
 /* Мелочи на столе: только там, где по бокам листа виден стол */
@@ -341,6 +333,10 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
   .pick .ph img.p0{display:block}
   .pick figcaption .p0{display:inline}
 }
+@media (min-width:48em){
+  .letters{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .letters summary{min-height:72px;font-size:1.5rem}
+}
 </style>
 </head>
 <body>
@@ -370,7 +366,7 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 </div>
 <div class="lead">
 <figure class="clipper">
-<div class="ph"><img src="images/clipper-480.webp" srcset="images/clipper-480.webp 480w, images/clipper-720.webp 720w, images/clipper-960.webp 960w" sizes="(min-width:64em) 36vw, (min-width:48em) 62vw, 94vw" width="480" height="600" alt="Мастер подравнивает машинкой волосы у клиента за ухом" fetchpriority="high"></div>
+<div class="ph"><picture><source type="image/avif" srcset="images/clipper-480.avif 480w, images/clipper-720.avif 720w, images/clipper-960.avif 960w" sizes="(min-width:64em) 36vw, (min-width:48em) 62vw, 94vw"><img src="images/clipper-480.webp" srcset="images/clipper-480.webp 480w, images/clipper-720.webp 720w, images/clipper-960.webp 960w" sizes="(min-width:64em) 36vw, (min-width:48em) 62vw, 94vw" width="480" height="600" alt="Мастер подравнивает машинкой волосы у клиента за ухом" fetchpriority="high"></picture></div>
 <figcaption>Окантовка: мелочь, которую замечают все, кроме вас. Фото иллюстративное.</figcaption>
 </figure>
 <div class="story">
@@ -421,13 +417,13 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 </div>
 </fieldset>
 <figure class="scissors pick">
-<div class="ph"><img class="p0" src="images/cut-0-400.webp" srcset="images/cut-0-400.webp 400w, images/cut-0-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Рисунок: человек в барберском кресле, вместо волос знак вопроса" loading="lazy" decoding="async">
-<img class="p1" src="images/cut-1-400.webp" srcset="images/cut-1-400.webp 400w, images/cut-1-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер стрижёт волосы филировочными ножницами по расчёске" loading="lazy" decoding="async">
-<img class="p2" src="images/cut-2-400.webp" srcset="images/cut-2-400.webp 400w, images/cut-2-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер ровняет машинкой короткую стрижку" loading="lazy" decoding="async">
-<img class="p3" src="images/cut-3-400.webp" srcset="images/cut-3-400.webp 400w, images/cut-3-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер подстригает клиенту бороду ножницами" loading="lazy" decoding="async">
-<img class="p4" src="images/cut-4-400.webp" srcset="images/cut-4-400.webp 400w, images/cut-4-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Клиенту с бородой и свежей стрижкой подравнивают бороду" loading="lazy" decoding="async">
-<img class="p5" src="images/cut-5-400.webp" srcset="images/cut-5-400.webp 400w, images/cut-5-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мальчик с аккуратной стрижкой сидит в накидке в кресле" loading="lazy" decoding="async">
-<img class="p6" src="images/cut-6-400.webp" srcset="images/cut-6-400.webp 400w, images/cut-6-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер делает окантовку машинкой за ухом" loading="lazy" decoding="async">
+<div class="ph"><picture><source type="image/avif" srcset="images/cut-0-400.avif 400w, images/cut-0-800.avif 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw"><img class="p0" src="images/cut-0-400.webp" srcset="images/cut-0-400.webp 400w, images/cut-0-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Рисунок: человек в барберском кресле, вместо волос знак вопроса" fetchpriority="low" decoding="async"></picture>
+<picture><source type="image/avif" srcset="images/cut-1-400.avif 400w, images/cut-1-800.avif 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw"><img class="p1" src="images/cut-1-400.webp" srcset="images/cut-1-400.webp 400w, images/cut-1-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер стрижёт волосы филировочными ножницами по расчёске" fetchpriority="low" decoding="async"></picture>
+<picture><source type="image/avif" srcset="images/cut-2-400.avif 400w, images/cut-2-800.avif 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw"><img class="p2" src="images/cut-2-400.webp" srcset="images/cut-2-400.webp 400w, images/cut-2-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер ровняет машинкой короткую стрижку" fetchpriority="low" decoding="async"></picture>
+<picture><source type="image/avif" srcset="images/cut-3-400.avif 400w, images/cut-3-800.avif 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw"><img class="p3" src="images/cut-3-400.webp" srcset="images/cut-3-400.webp 400w, images/cut-3-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер подстригает клиенту бороду ножницами" fetchpriority="low" decoding="async"></picture>
+<picture><source type="image/avif" srcset="images/cut-4-400.avif 400w, images/cut-4-800.avif 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw"><img class="p4" src="images/cut-4-400.webp" srcset="images/cut-4-400.webp 400w, images/cut-4-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Клиенту с бородой и свежей стрижкой подравнивают бороду" fetchpriority="low" decoding="async"></picture>
+<picture><source type="image/avif" srcset="images/cut-5-400.avif 400w, images/cut-5-800.avif 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw"><img class="p5" src="images/cut-5-400.webp" srcset="images/cut-5-400.webp 400w, images/cut-5-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мальчик с аккуратной стрижкой сидит в накидке в кресле" fetchpriority="low" decoding="async"></picture>
+<picture><source type="image/avif" srcset="images/cut-6-400.avif 400w, images/cut-6-800.avif 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw"><img class="p6" src="images/cut-6-400.webp" srcset="images/cut-6-400.webp 400w, images/cut-6-800.webp 800w" sizes="(min-width:64em) 30vw, (min-width:48em) 30rem, 94vw" width="800" height="600" alt="Мастер делает окантовку машинкой за ухом" fetchpriority="low" decoding="async"></picture>
 </div>
 <figcaption><span class="p0">Ещё не выбрали? Подскажем прямо в кресле. Рисунок редакции.</span><span class="p1">Мужская стрижка: ножницы и расчёска. Фото иллюстративное.</span><span class="p2">Под одну насадку: быстро и ровно. Фото иллюстративное.</span><span class="p3">Борода: форма и контур. Фото иллюстративное.</span><span class="p4">Стрижка и борода за один визит. Фото иллюстративное.</span><span class="p5">Детская стрижка, до 12 лет. Фото иллюстративное.</span><span class="p6">Окантовка: чистая линия сзади. Фото иллюстративное.</span></figcaption>
 </figure>
@@ -454,23 +450,17 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 <section class="section" id="letters" aria-labelledby="h-letters">
 <p class="folio"><span>ALiBarb</span><b>Письма в&nbsp;редакцию</b><span>Стр.&nbsp;4</span></p>
 <h2 id="h-letters">Нам пишут</h2>
-<div class="mail">
 <div class="letters">
 <details><summary>Можно без записи?</summary><p>Можно, если есть свободное кресло. Чтобы не&nbsp;ждать, лучше написать заранее.</p><p class="sign">Редакция</p></details>
 <details><summary>Можно с&nbsp;ребёнком?</summary><p>Да, стрижём детей до&nbsp;12&nbsp;лет. Взрослый всё это время остаётся рядом.</p><p class="sign">Редакция</p></details>
 <details><summary>Что если опаздываю?</summary><p>Напишите. Если опоздание больше 15&nbsp;минут, предложим другое время.</p><p class="sign">Редакция</p></details>
 <details><summary>Как оплатить?</summary><p>Наличными, картой или переводом.</p><p class="sign">Редакция</p></details>
 </div>
-<figure class="beard">
-<div class="ph"><img src="images/beard-400.webp" srcset="images/beard-400.webp 400w, images/beard-800.webp 800w" sizes="(min-width:64em) 36vw, (min-width:48em) 46vw, 94vw" width="400" height="400" alt="Мастер подравнивает бороду клиента ножницами" loading="lazy" decoding="async"></div>
-<figcaption>Бороду проверяем дважды. Фото иллюстративное.</figcaption>
-</figure>
-</div>
 </section>
 
 <section class="section contacts" id="contacts" aria-labelledby="h-contacts">
 <figure class="chairs">
-<div class="ph"><img src="images/chairs-640.webp" srcset="images/chairs-640.webp 640w, images/chairs-960.webp 960w, images/chairs-1280.webp 1280w" sizes="(min-width:48em) 46vw, 94vw" width="640" height="427" alt="Три парикмахерских кресла перед зеркалами у кирпичной стены" loading="lazy" decoding="async"></div>
+<div class="ph"><picture><source type="image/avif" srcset="images/chairs-640.avif 640w, images/chairs-960.avif 960w, images/chairs-1280.avif 1280w" sizes="(min-width:48em) 46vw, 94vw"><img src="images/chairs-640.webp" srcset="images/chairs-640.webp 640w, images/chairs-960.webp 960w, images/chairs-1280.webp 1280w" sizes="(min-width:48em) 46vw, 94vw" width="640" height="427" alt="Три парикмахерских кресла перед зеркалами у кирпичной стены" loading="lazy" decoding="async"></picture></div>
 <figcaption>Не&nbsp;наш зал. Фото иллюстративное.</figcaption>
 </figure>
 <div class="coupon">
@@ -495,8 +485,8 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 <p><a href="#top">Наверх</a></p>
 </footer>
 <div class="desk" aria-hidden="true">
-<img class="shears" src="images/shears.webp" width="310" height="1100" alt="" loading="lazy">
-<img class="razor" src="images/razor.webp" width="1040" height="289" alt="" loading="lazy">
+<picture><source type="image/avif" srcset="images/shears.avif"><img class="shears" src="images/shears.webp" width="310" height="1100" alt="" loading="lazy"></picture>
+<picture><source type="image/avif" srcset="images/razor.avif"><img class="razor" src="images/razor.webp" width="1040" height="289" alt="" loading="lazy"></picture>
 </div>
 
 <div class="book float">

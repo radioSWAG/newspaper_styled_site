@@ -5,13 +5,13 @@
 | Файлы | Автор | Страница |
 |---|---|---|
 | clipper-* | Hai Phung | https://unsplash.com/photos/person-using-white-hair-clipper-m4Pd_e-4zKs |
-| beard-* | Nathon Oski | https://unsplash.com/photos/grayscale-photography-of-person-holding-scissor-clipping-mans-beard-fE42nRlBcG8 |
 | chairs-* | Nathon Oski | https://unsplash.com/photos/black-leather-barber-chair-near-brown-brick-wall-EW_rqoSdDes |
 
 `paper.webp` — текстура бумаги, сгенерирована локально для этого проекта (не из внешних источников).
 `wood.avif` — столешница «Wood Table Worn», Poly Haven, лицензия CC0: https://polyhaven.com/a/wood_table_worn (уменьшена, чуть затемнена, добавлены царапины, AVIF).
 
 Предметы на столе (Unsplash, фон удалён локально, гравировки затёрты):
+- `shears.webp` — Andreas Schantl, https://unsplash.com/photos/hair-cutting-scissors-on-glass-jar-1mfx2PrV3fs (матовая обработка)
 - `razor.webp` — Wilhelm Gunkel, https://unsplash.com/photos/a-knife-with-a-black-handle-on-a-white-background-AsE72Q1b_5I
 
 `crease-*.webp` — заломы по углам газеты, нарисованы локально.
