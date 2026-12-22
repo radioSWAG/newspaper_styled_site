@@ -67,26 +67,22 @@ a[href^="tel:"]{white-space:nowrap}
 .title::before,.title::after{content:"";flex:1;min-width:0;max-width:.7em;height:.16em;border-block:3px solid;border-bottom-width:1px}
 .ear{display:none}
 .issue{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:2px;padding-block:5px;border-block:1px solid;text-align:center}
-.nav ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:4px double}
+.nav ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid;border-bottom:4px double}
 .nav li+li{border-left:2px solid}
-.nav ul{border-top:3px solid}
 .nav a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-family:var(--head);font-weight:900;font-size:min(1.125rem,4.7vw)}
 
 .section{padding-block:20px;border-bottom:4px double}
 
 /* ALiBarb */
-h1{font-size:min(12.5vw,4rem);line-height:.98;-webkit-text-stroke:.018em var(--ink);letter-spacing:.012em}
+h1{font-size:min(12.5vw,4rem);line-height:.98;-webkit-text-stroke:.018em var(--ink);letter-spacing:.012em;padding-bottom:.14em}
 
-.deck{margin:16px auto;padding-bottom:12px;border-bottom:1px solid;max-width:44rem;text-align:center;font:italic 400 clamp(1.125rem,1rem + .6vw,1.5rem)/1.3 var(--head)}
 .lead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "story";gap:20px}
 .lead>*{min-width:0}
 .clipper{grid-area:photo}
 .story{grid-area:story}
 .story h2{font-size:1.75rem;border-bottom:1px solid;padding-bottom:6px}
-.drop::first-letter{float:left;font:900 3.6em/.85 var(--head);padding:.04em .08em 0 0}
 
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:2px solid var(--ink);font:700 1rem/1.25 var(--body);text-align:center;text-decoration:none}
-.btn-main{background:var(--ink);color:var(--paper)}
 .btn:active{transform:translateY(1px)}
 
 /* Фото: чёрная краска на бумаге и типографский растр */
@@ -103,11 +99,8 @@ figcaption{padding-block:5px;border-bottom:1px solid;font-style:italic;font-size
 .ads i{font-size:.8125rem;color:var(--ink2)}
 .prices{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 
-/* Прогноз и поправка */
-.news{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.news>*{min-width:0}
+/* Поправка */
 .fix{align-self:start;border:2px solid;padding:12px}
-.fix h2{font-size:1.75rem}
 .brief{display:none}
 
 /* Письма */
@@ -132,10 +125,8 @@ footer{padding-block:20px 28px;text-align:center;font-size:.8125rem}
 footer p+p{margin-top:6px}
 footer a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px}
 
-
 @media (hover:hover){
   .btn:hover,.nav a:hover{background:var(--ink);color:var(--paper)}
-  .btn-main:hover{background:transparent;color:var(--ink)}
   .choice input:not(:checked)+label:hover{text-decoration:underline}
   summary:hover,footer a:hover{text-decoration-thickness:2px;text-decoration-line:underline}
 }
@@ -149,15 +140,12 @@ footer a{display:inline-flex;align-items:center;justify-content:center;min-heigh
   .ear b{display:block;font:900 min(1.25rem,2.2vw)/1.6 var(--head);font-variant-numeric:lining-nums}
   h1{font-size:min(7.5vw,6rem)}
   .prices figure{max-width:30rem;margin-inline:auto}
-  .news{grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:24px}
-  .letters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .contacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 }
 @media (min-width:64em){
   :root{--pad-l:max(32px,env(safe-area-inset-left));--pad-r:max(32px,env(safe-area-inset-right))}
   .title{font-size:min(10vw,8.5rem)}
   .section{padding-block:28px}
-  .scissors img{aspect-ratio:4/3;object-fit:cover}
   .prices{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
   .prices figure{margin:0}
 }
@@ -171,7 +159,7 @@ footer a{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .ads .any,.masters .any{justify-content:center;font-weight:700}
 .masters{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid;border-left:1px solid}
 .masters label{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:48px;padding:14px 12px;border-right:1px solid;border-bottom:1px solid;text-align:center}
-.masters b{font:900 1.5rem/1.15 var(--head)}
+.masters b{font:900 min(1.5rem,6.4vw)/1.15 var(--head)}
 .masters i{font-size:.875rem}
 .masters .any{font-size:1rem}
 .choice input:checked+label{background:var(--ink);color:var(--paper)}
@@ -216,7 +204,6 @@ body:has(#s6:checked):has(#m2:checked) .s6m2,
 body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 @supports not selector(:has(*)){.book .s0m0{display:flex}}
 @media (min-width:48em){
-  .masters{grid-template-columns:repeat(3,minmax(0,1fr))}
   .float{left:auto;width:19rem;right:max(20px,env(safe-area-inset-right));bottom:20px;transform:rotate(1deg)}
 }
 @media (max-height:30em){
@@ -246,17 +233,13 @@ body:has(#s6:checked):has(#m3:checked) .s6m3{display:flex}
 @media (min-width:48em){
   html{background:#44250F url("images/wood.avif") 0 0/900px}
   body{max-width:80rem;min-height:100vh;margin:24px auto;
-    box-shadow:0 0 0 1px #8F897A,3px 4px 0 -1px #C9C3B3,3px 4px 0 0 #847E70,6px 8px 0 -2px #BDB7A7,6px 8px 0 -1px #6F695D,2px 3px 4px rgb(0 0 0/.55),10px 16px 22px rgb(0 0 0/.5);
-    background:linear-gradient(90deg,rgb(122 98 52/.13),transparent 48px,transparent calc(100% - 48px),rgb(122 98 52/.13)),var(--paper) url("images/paper.webp") 0 0/320px}
+    box-shadow:0 0 0 1px #8F897A,3px 4px 0 -1px #C9C3B3,3px 4px 0 0 #847E70,6px 8px 0 -2px #BDB7A7,6px 8px 0 -1px #6F695D,2px 3px 4px rgb(0 0 0/.55),10px 16px 22px rgb(0 0 0/.5)}
   .more{display:block}
-}
-@media (min-width:64em){
 }
 .lead>.fix-col{display:flex;flex-direction:column;gap:20px}
 .fix h2,.brief h2{text-align:left;font-size:1.375rem}
 .brief h2{margin:0;padding-block:4px;border-block:3px double}
 .brief p{max-width:none;padding-block:10px;border-bottom:1px solid}
-h1{padding-bottom:.14em}
 @media (min-width:48em){
   .lead{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
   .lead>.story{order:1;flex:4 1 16em}
@@ -268,7 +251,7 @@ h1{padding-bottom:.14em}
 /* Мелочи на столе: только там, где по бокам листа виден стол */
 .desk{display:none}
 @media (min-width:48em){
-  .nav a{min-height:58px;font-size:1.5rem;text-transform:uppercase;letter-spacing:.02em;font-size:min(1.5rem,2.6vw)}
+  .nav a{min-height:58px;text-transform:uppercase;letter-spacing:.02em;font-size:min(1.5rem,2.6vw)}
 }
 @media (min-width:86em){
   html{overflow-x:clip}
@@ -300,7 +283,6 @@ h1{padding-bottom:.14em}
   .lead>.fix-col{flex-basis:100%;padding-left:0;border-left:0}
 }
 #h-contacts{font-size:min(clamp(1.75rem,1.3rem + 2vw,2.75rem),5.4vw)}
-.masters b{font-size:min(1.5rem,6.4vw)}
 @media (min-width:48em){
   .masters{display:flex;flex-wrap:wrap}
   .masters .opt{flex:1 1 8.5em}
@@ -372,7 +354,6 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 <div class="story">
 <h2>Запись без звонков</h2>
 <p class="byline">От редакции</p>
-<div class="cols">
 <p class="just"><span class="dateline">Астана</span> Выберите услугу в&nbsp;объявлениях и&nbsp;мастера в&nbsp;списке. Сообщение для WhatsApp соберётся само, останется дописать удобное время и&nbsp;отправить.</p>
 <p class="just">Не&nbsp;знаете, что выбрать, просто нажмите кнопку записи. Мастер посмотрит, спросит и&nbsp;предложит.</p>
 <div class="more">
@@ -380,7 +361,6 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 <p class="just">Сначала мастер уточнит, как вы носите волосы каждый день: укладываете или нет, на&nbsp;какую сторону, под шапку или без.</p>
 <p class="just">Потом договорятся о&nbsp;длине. Фото помогает, но&nbsp;не&nbsp;обязательно: можно назвать номер насадки или показать пальцами.</p>
 <p class="just">Под конец проверяют окантовку и&nbsp;показывают затылок в&nbsp;зеркале. Если что-то не&nbsp;так, скажите сразу.</p>
-</div>
 </div>
 </div>
 <aside class="fix-col" aria-label="Поправка и короткие заметки">
@@ -444,8 +424,6 @@ body:has(#s6:checked) .pick figcaption .p6{display:inline}
 </div>
 </fieldset>
 </section>
-
-
 
 <section class="section" id="letters" aria-labelledby="h-letters">
 <p class="folio"><span>ALiBarb</span><b>Письма в&nbsp;редакцию</b><span>Стр.&nbsp;4</span></p>
