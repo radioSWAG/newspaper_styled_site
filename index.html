@@ -280,17 +280,23 @@ h1{padding-bottom:.14em}
 }
 @media (min-width:86em){
   html{overflow-x:clip}
-  body{position:relative;margin-bottom:230px}
+  /* лист уже, чтобы по бокам было видно стол, стопку и вещи на нём */
+  body{position:relative;max-width:74rem;margin-bottom:230px;
+    box-shadow:0 0 0 1px #8f897a,
+      -4px 4px 0 -1px #bbb4a2,-4px 4px 0 0 #6b6557,4px 6px 0 -1px #c2bbaa,4px 6px 0 0 #6b6557,
+      -8px 10px 0 -2px #aea795,-8px 10px 0 -1px #565043,9px 12px 0 -2px #b5ae9c,9px 12px 0 -1px #565043,
+      0 0 6px 7px rgb(20 8 0/.45),0 14px 24px 8px rgb(20 8 0/.55),0 0 60px 18px rgb(20 8 0/.5)}
+  /* свёрнутые листы под верхним, чуть сбиты набок */
+  body::before,body::after{content:"";position:absolute;z-index:-1;top:40px;bottom:22px;left:-9px;right:-9px;
+    background:#b7b09e url("images/paper.webp") 0 0/320px;box-shadow:0 0 0 1px #6b6557,0 6px 22px 4px rgb(20 8 0/.6);transform:rotate(.28deg)}
+  body::after{left:-4px;right:-4px;top:14px;bottom:10px;background-color:#c1baa8;transform:rotate(-.2deg)}
+  .wrap{padding-left:56px;padding-right:56px}
   .desk{display:block}
-  .desk img{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(5px 9px 7px rgb(0 0 0/.5))}
-  /* на поле листа заходят не дальше 64px; крупные частью свисают за край окна */
-  .desk .l{right:calc(100% - 64px);width:min(var(--w),calc((100vw - 100%)/2 + var(--hang)))}
-  .desk .r{left:calc(100% - 64px);width:min(var(--w),calc((100vw - 100%)/2 + var(--hang)))}
-  .desk .coffee{--w:180px;--hang:50px;top:90px}
-  .desk .shears{--w:310px;--hang:120px;top:500px}
-  .desk .glasses{--w:190px;--hang:96px;top:33%}
+  .desk img{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(6px 10px 7px rgb(0 0 0/.55))}
+  /* крупные предметы частью свисают за край окна */
+  .desk .shears{right:calc(100% - 26px);width:min(360px,calc((100vw - 100%)/2 + 110px));top:480px}
+  .desk .coffee{left:calc(100% - 44px);width:min(300px,calc((100vw - 100%)/2 + 90px));top:31%;filter:drop-shadow(4px 5px 3px rgb(0 0 0/.55)) drop-shadow(18px 24px 16px rgb(0 0 0/.55))}
   .desk .razor{left:22%;top:100%;width:600px;margin-top:-4px}
-  .desk .stain{left:calc(100% - 68px);top:218px;width:150px;filter:none;mix-blend-mode:multiply;opacity:.85}
 }
 </style>
 </head>
@@ -439,10 +445,8 @@ h1{padding-bottom:.14em}
 <p><a href="#top">Наверх</a></p>
 </footer>
 <div class="desk" aria-hidden="true">
-<img class="stain" src="images/stain.webp" width="300" height="300" alt="" loading="lazy">
-<img class="r coffee" src="images/coffee.webp" width="359" height="360" alt="" loading="lazy">
-<img class="l shears" src="images/shears.webp" width="433" height="760" alt="" loading="lazy">
-<img class="r glasses" src="images/glasses.webp" width="256" height="660" alt="" loading="lazy">
+<img class="coffee" src="images/coffee.webp" width="435" height="360" alt="" loading="lazy">
+<img class="shears" src="images/shears.webp" width="433" height="760" alt="" loading="lazy">
 <img class="razor" src="images/razor.webp" width="1040" height="289" alt="" loading="lazy">
 </div>
 
