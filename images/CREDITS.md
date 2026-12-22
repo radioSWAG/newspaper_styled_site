@@ -10,3 +10,4 @@
 | chairs-* | Nathon Oski | https://unsplash.com/photos/black-leather-barber-chair-near-brown-brick-wall-EW_rqoSdDes |
 
 `paper.webp` — текстура бумаги, сгенерирована локально для этого проекта (не из внешних источников).
+`wood.webp` — текстура деревянного стола, тоже сгенерирована локально.
