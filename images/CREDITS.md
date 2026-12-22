@@ -14,7 +14,6 @@
 
 Предметы на столе (Unsplash, фон удалён локально):
 - `shears.webp` — Matt Artz, https://unsplash.com/photos/gray-steel-scissors-SmocKx2oDZc
-- `comb.webp` — Daniel Dan, https://unsplash.com/photos/a-knife-with-a-black-background-JOSlICkd-Lg
 - `razor.webp` — Wilhelm Gunkel, https://unsplash.com/photos/a-knife-with-a-black-handle-on-a-white-background-AsE72Q1b_5I
 - `coffee.webp` — Tim Schmidbauer, https://unsplash.com/photos/latte-with-leaf-latte-art-gFpPhn4PFHQ
 - `glasses.webp` — Claudio Schwarz, https://unsplash.com/photos/black-framed-eyeglasses-e8TtkC5xyv4
