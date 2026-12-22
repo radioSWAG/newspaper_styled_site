@@ -63,8 +63,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 .ear{display:none}
 .issue{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:2px;padding-block:5px;border-block:1px solid;text-align:center}
 .nav ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:4px double}
-.nav li+li{border-left:1px solid}
-.nav a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:700;font-size:min(.9375rem,4.2vw)}
+.nav li+li{border-left:2px solid}
+.nav ul{border-top:3px solid}
+.nav a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-family:var(--head);font-weight:900;font-size:min(1.125rem,4.7vw)}
 
 .section{padding-block:20px;border-bottom:4px double}
 
@@ -263,6 +264,24 @@ h1{padding-bottom:.14em}
   .letters{grid-template-columns:minmax(0,1fr)}
   .book a:focus-visible{outline-color:var(--paper);box-shadow:0 0 0 10px var(--ink)}
 }
+/* Мелочи на столе: только там, где по бокам листа виден стол */
+.desk{display:none}
+@media (min-width:48em){
+  .nav a{min-height:58px;font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em}
+}
+@media (min-width:86em){
+  body{position:relative}
+  .desk{display:block}
+  .desk img{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(5px 9px 7px rgb(0 0 0/.5))}
+  .desk .coffee{--w:170px;top:90px}
+  .desk .shears{--w:250px;top:520px}
+  .desk .glasses{--w:230px;top:34%}
+  .desk .comb{--w:100px;top:55%}
+  .desk .razor{--w:140px;top:74%}
+  /* заходят на поле листа не дальше 48px и не выезжают за край окна */
+  .desk .l{right:calc(100% - 48px);width:min(var(--w),calc((100vw - 100%)/2 + 34px))}
+  .desk .r{left:calc(100% - 48px);width:min(var(--w),calc((100vw - 100%)/2 + 34px))}
+}
 </style>
 </head>
 <body>
@@ -279,7 +298,7 @@ h1{padding-bottom:.14em}
 <li><a href="#price">Прайс</a></li>
 <li><a href="#masters">Мастера</a></li>
 <li><a href="#letters">Письма</a></li>
-<li><a href="#contacts">Купон</a></li>
+<li><a href="#contacts">Адрес</a></li>
 </ul></nav>
 </header>
 
@@ -409,6 +428,13 @@ h1{padding-bottom:.14em}
 <p>Фото иллюстративные, Unsplash: Hai Phung, Gulom Nazarov, Nathon Oski. Обрезаны и&nbsp;переведены в&nbsp;чёрно-белые.</p>
 <p><a href="#top">Наверх</a></p>
 </footer>
+<div class="desk" aria-hidden="true">
+<img class="r coffee" src="images/coffee.webp" width="359" height="360" alt="" loading="lazy">
+<img class="l shears" src="images/shears.webp" width="483" height="520" alt="" loading="lazy">
+<img class="r glasses" src="images/glasses.webp" width="460" height="409" alt="" loading="lazy">
+<img class="l comb" src="images/comb.webp" width="163" height="420" alt="" loading="lazy">
+<img class="r razor" src="images/razor.webp" width="267" height="520" alt="" loading="lazy">
+</div>
 
 <div class="book float">
 <a class="s0m0" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F.%0A%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D1%83%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C.%0A%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%3A%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B9%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9.%0A%D0%A3%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20" rel="noopener noreferrer"><b>Записаться в&nbsp;WhatsApp</b><span>Услугу подберём, любой мастер</span></a>
