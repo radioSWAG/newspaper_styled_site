@@ -10,4 +10,4 @@
 | chairs-* | Nathon Oski | https://unsplash.com/photos/black-leather-barber-chair-near-brown-brick-wall-EW_rqoSdDes |
 
 `paper.webp` — текстура бумаги, сгенерирована локально для этого проекта (не из внешних источников).
-`wood.webp` — текстура деревянного стола, тоже сгенерирована локально.
+`wood.webp` — столешница «Wood Table Worn», Poly Haven, лицензия CC0: https://polyhaven.com/a/wood_table_worn (уменьшена, чуть затемнена, WebP).
